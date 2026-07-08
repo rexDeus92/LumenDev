@@ -1,0 +1,35 @@
+// SCSS Colors
+$color-charcoal: #0B0B0F;
+$color-charcoal-light: #161622;
+$color-charcoal-card: #0D0D11;
+$color-neon-blue: #00E5FF;
+$color-neon-purple: #9D4EDD; // Supplemental accent for futuristic touch
+$color-text-white: #FFFFFF;
+$color-text-gray: #A0A0B0;
+$color-text-muted: #6B6B7B;
+$color-border: rgba(0, 229, 255, 0.15);
+$color-border-glow: rgba(0, 229, 255, 0.4);
+
+// Shadow & Glow Effects
+$glow-shadow: 0 0 15px rgba(0, 229, 255, 0.5);
+$glow-shadow-subtle: 0 0 8px rgba(0, 229, 255, 0.25);
+$glow-shadow-strong: 0 0 25px rgba(0, 229, 255, 0.7);
+
+// Typography
+$font-title: 'Unbounded', 'Inter', sans-serif;
+$font-body: 'Inter', sans-serif;
+
+// Transitions
+$transition-fast: 0.2s ease;
+$transition-normal: 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+$transition-slow: 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+
+// Layout & Grid
+$max-width-content: 1100px;
+$max-width-header: 1200px;
+
+// Media Queries Breakpoints
+$breakpoint-mobile: 576px;
+$breakpoint-tablet: 768px;
+$breakpoint-desktop: 1024px;
+$breakpoint-large: 1200px;

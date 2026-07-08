@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%230B0B0F%22/><text y=%2270%22 x=%2230%22 font-size=%2260%22 font-family=%22monospace%22 font-weight=%22bold%22 fill=%22%2300E5FF%22>L</text></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LumenDev - Turnkey Web Services Development</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@200..900&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <!-- Preloader Overlay -->
+    <div class="preloader" id="preloader">
+      <div class="preloader__content">
+        <div class="preloader__logo">Lumen<span>Dev</span></div>
+        <div class="preloader__bar-container">
+          <div class="preloader__bar"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header Navigation -->
+    <header class="header">
+      <div class="header__container">
+        <!-- Logo -->
+        <a href="#" class="logo-container">
+          <div class="logo-glitch">
+            <span class="logo-glitch__letter" data-text="L">L</span>
+          </div>
+          <span class="logo-text">LumenDev</span>
+        </a>
+
+        <!-- Desktop Navigation Menu -->
+        <nav class="header__nav">
+          <ul class="header__nav-list">
+            <li><a href="#hero" class="header__nav-link header__nav-link--active" data-i18n="nav.home">Home</a></li>
+            <li><a href="#about" class="header__nav-link" data-i18n="nav.about">About</a></li>
+            <li><a href="#services" class="header__nav-link" data-i18n="nav.services">Services</a></li>
+            <li><a href="#projects" class="header__nav-link" data-i18n="nav.projects">Projects</a></li>
+            <li><a href="#contact" class="header__nav-link" data-i18n="nav.contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <!-- Right actions: Lang Switch, CTA and Hamburger -->
+        <div class="header__actions">
+          <div class="lang-switcher">
+            <button class="lang-switcher__btn lang-switcher__btn--active" data-lang="en">EN</button>
+            <span class="lang-switcher__separator">|</span>
+            <button class="lang-switcher__btn" data-lang="ru">RU</button>
+          </div>
+          <a href="#contact" class="btn btn--outline btn--sm header__cta" data-i18n="nav.cta">Get in Touch</a>
+          <button class="header__hamburger" aria-label="Toggle Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main>
+
+      <!-- Hero Section -->
+      <section id="hero" class="hero">
+        <canvas id="hero-canvas" class="hero__canvas"></canvas>
+        <div class="hero__content">
+          <h1 class="hero__title" data-i18n="hero.title">
+            LumenDev - <span class="glow-text">Turnkey Web Services Development</span>
+          </h1>
+          <p class="hero__subtext" data-i18n="hero.sub">
+            Creating websites and applications optimized to drive sales and leads. Key values: exceptional quality, AI-readiness, and seamless business integration.
+          </p>
+          <div class="hero__buttons">
+            <a href="#contact" class="btn btn--primary" data-i18n="hero.ctaPrimary">Discuss Project</a>
+            <a href="#services" class="btn btn--secondary" data-i18n="hero.ctaSecondary">
+              View Services <span class="btn__arrow">→</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Animated Scroll Down Indicator -->
+        <a href="#about" class="hero__scroll-indicator">
+          <div class="hero__mouse"></div>
+          <span class="hero__scroll-text" data-i18n="hero.scroll">Scroll</span>
+        </a>
+      </section>
+
+      <!-- Infinite Tech Marquee Slider -->
+      <div class="about-marquee">
+        <div class="about-marquee__track" id="marquee-track">
+          <!-- Set 1 -->
+          <span class="about-marquee__tag">React</span>
+          <span class="about-marquee__tag">TypeScript</span>
+          <span class="about-marquee__tag">Tailwind</span>
+          <span class="about-marquee__tag">Next.js</span>
+          <span class="about-marquee__tag">Node.js</span>
+          <span class="about-marquee__tag">AI Automation</span>
+          <span class="about-marquee__tag">Web3</span>
+          <span class="about-marquee__tag">Python</span>
+          <!-- Set 2 -->
+          <span class="about-marquee__tag">React</span>
+          <span class="about-marquee__tag">TypeScript</span>
+          <span class="about-marquee__tag">Tailwind</span>
+          <span class="about-marquee__tag">Next.js</span>
+          <span class="about-marquee__tag">Node.js</span>
+          <span class="about-marquee__tag">AI Automation</span>
+          <span class="about-marquee__tag">Web3</span>
+          <span class="about-marquee__tag">Python</span>
+          <!-- Set 3 -->
+          <span class="about-marquee__tag">React</span>
+          <span class="about-marquee__tag">TypeScript</span>
+          <span class="about-marquee__tag">Tailwind</span>
+          <span class="about-marquee__tag">Next.js</span>
+          <span class="about-marquee__tag">Node.js</span>
+          <span class="about-marquee__tag">AI Automation</span>
+          <span class="about-marquee__tag">Web3</span>
+          <span class="about-marquee__tag">Python</span>
+          <!-- Set 4 -->
+          <span class="about-marquee__tag">React</span>
+          <span class="about-marquee__tag">TypeScript</span>
+          <span class="about-marquee__tag">Tailwind</span>
+          <span class="about-marquee__tag">Next.js</span>
+          <span class="about-marquee__tag">Node.js</span>
+          <span class="about-marquee__tag">AI Automation</span>
+          <span class="about-marquee__tag">Web3</span>
+          <span class="about-marquee__tag">Python</span>
+        </div>
+      </div>
+
+      <!-- About Me Section -->
+      <section id="about" class="about">
+        <div class="about__grid">
+          <!-- Left Column: All Content (Titles + Description + CTA) -->
+          <div class="about__left reveal reveal--left">
+            <div class="about__header">
+              <span class="about__overline">About LumenDev</span>
+              <h2 class="about__title" data-i18n="about.title">Crafting High-Converting Digital Tools</h2>
+            </div>
+            <div class="about__description">
+              <p data-i18n="about.desc1">
+                We believe in merging traditional web engineering with cutting-edge artificial intelligence. At LumenDev, we focus on delivering clean code architecture, peak performance optimization, and ready-to-use AI integrations.
+              </p>
+              <p data-i18n="about.desc2">
+                Every project is crafted from scratch with business conversion in mind, ensuring your site is not just a digital brochure, but an automated lead generation machine.
+              </p>
+            </div>
+            <div class="about__cta-container">
+              <a href="#contact" class="btn btn--primary" data-i18n="about.cta">Contact Us</a>
+            </div>
+          </div>
+
+          <!-- Right Column: Vertical Auto-scrolling Stats Slider -->
+          <div class="about__right reveal reveal--right">
+            <div class="about__stats-slider" id="about-stats-slider">
+              <div class="about__stats-track" id="about-stats-track">
+                <div class="about__stat-card">
+                  <span class="about__stat-number" data-i18n="about.stats.valExp">3+</span>
+                  <span class="about__stat-label" data-i18n="about.stats.statExp">Years of Experience</span>
+                </div>
+                <div class="about__stat-card">
+                  <span class="about__stat-number" data-i18n="about.stats.valProj">20+</span>
+                  <span class="about__stat-label" data-i18n="about.stats.statProj">Projects Completed</span>
+                </div>
+                <div class="about__stat-card">
+                  <span class="about__stat-number" data-i18n="about.stats.valSat">100%</span>
+                  <span class="about__stat-label" data-i18n="about.stats.statSat">Satisfied Clients</span>
+                </div>
+                <div class="about__stat-card">
+                  <span class="about__stat-number" data-i18n="about.stats.valCode">100k+</span>
+                  <span class="about__stat-label" data-i18n="about.stats.statCode">Lines of Code</span>
+                </div>
+                <div class="about__stat-card">
+                  <span class="about__stat-number" data-i18n="about.stats.valTech">10+</span>
+                  <span class="about__stat-label" data-i18n="about.stats.statTech">Tech Stack Tools</span>
+                </div>
+                <div class="about__stat-card">
+                  <span class="about__stat-number" data-i18n="about.stats.valSpeed">2x</span>
+                  <span class="about__stat-label" data-i18n="about.stats.statSpeed">Loading Speedup</span>
+                </div>
+                <div class="about__stat-card">
+                  <span class="about__stat-number" data-i18n="about.stats.valUptime">99.9%</span>
+                  <span class="about__stat-label" data-i18n="about.stats.statUptime">Services Uptime</span>
+                </div>
+                <div class="about__stat-card">
+                  <span class="about__stat-number" data-i18n="about.stats.valResponse">&lt; 1h</span>
+                  <span class="about__stat-label" data-i18n="about.stats.statResponse">Response Time</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Services Section -->
+      <section id="services" class="services">
+        <h2 class="section-title reveal" data-i18n="services.title">Services</h2>
+        <div class="services__grid-layout">
+          <!-- Left Column: Subtitle -->
+          <div class="services__info reveal reveal--left">
+            <p class="services__subtitle about__overline" data-i18n="services.subtitle">My fields</p>
+            <h3 class="services__title" data-i18n="services.infoTitle">What products do I develop?</h3>
+          </div>
+
+          <!-- Right Column: Accordion -->
+          <div class="services__accordion reveal-stagger">
+            <!-- Service 1: Websites -->
+            <div class="services__item services__item--active">
+              <div class="services__header">
+                <div class="services__num">01</div>
+                <div class="services__title-wrapper">
+                  <h3 class="services__title" data-i18n="services.s1.title">Websites</h3>
+                </div>
+                <div class="services__trigger">
+                  <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg>
+                </div>
+              </div>
+              <div class="services__content">
+                <div>
+                  <div class="services__content-inner">
+                    <div class="services__icon-box">
+                      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                    </div>
+                    <div class="services__body">
+                      <p class="services__desc" data-i18n="services.s1.desc">
+                        Development of custom web resources of any scale: from high-converting landing pages and compact business card sites to large multi-page corporate portals and feature-rich e-commerce stores.
+                      </p>
+                      <a href="#contact" class="btn btn--outline btn--sm services__cta" data-i18n="hero.ctaPrimary">Discuss Project</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Service 2: Telegram Mini Apps -->
+            <div class="services__item">
+              <div class="services__header">
+                <div class="services__num">02</div>
+                <div class="services__title-wrapper">
+                  <h3 class="services__title" data-i18n="services.s2.title">Telegram Mini Apps</h3>
+                </div>
+                <div class="services__trigger">
+                  <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg>
+                </div>
+              </div>
+              <div class="services__content">
+                <div>
+                  <div class="services__content-inner">
+                    <div class="services__icon-box">
+                      <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                    </div>
+                    <div class="services__body">
+                      <p class="services__desc" data-i18n="services.s2.desc">
+                        Interactive web applications launching directly inside Telegram. Seamless integration with chat bots, inline payments, and user auth systems.
+                      </p>
+                      <a href="#contact" class="btn btn--outline btn--sm services__cta" data-i18n="hero.ctaPrimary">Discuss Project</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Service 3: Mobile Applications -->
+            <div class="services__item">
+              <div class="services__header">
+                <div class="services__num">03</div>
+                <div class="services__title-wrapper">
+                  <h3 class="services__title" data-i18n="services.s3.title">Mobile Applications</h3>
+                </div>
+                <div class="services__trigger">
+                  <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg>
+                </div>
+              </div>
+              <div class="services__content">
+                <div>
+                  <div class="services__content-inner">
+                    <div class="services__icon-box">
+                      <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+                    </div>
+                    <div class="services__body">
+                      <p class="services__desc" data-i18n="services.s3.desc">
+                        High-performance cross-platform mobile apps (iOS & Android) with App Store & Google Play deployments, offline access, and native hardware features.
+                      </p>
+                      <a href="#contact" class="btn btn--outline btn--sm services__cta" data-i18n="hero.ctaPrimary">Discuss Project</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pricing Subsection -->
+        <div class="services__pricing">
+          <p class="services__pricing-overline about__overline reveal" data-i18n="services.pricing.overline">Pricing</p>
+          <div class="services__pricing-grid reveal-stagger">
+            <!-- Card 1: Websites -->
+            <div class="pricing-card">
+              <div class="pricing-card__header">
+                <h4 class="pricing-card__title" data-i18n="services.pricing.s1.title">Websites</h4>
+                <div class="pricing-card__price" data-i18n="services.pricing.s1.price">from $900</div>
+              </div>
+              <ul class="pricing-card__features">
+                <li>
+                  <svg class="pricing-card__check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  <span data-i18n="services.pricing.s1.f1">Landing pages & Corporate sites</span>
+                </li>
+                <li>
+                  <svg class="pricing-card__check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  <span data-i18n="services.pricing.s1.f2">SEO & Speed Optimization</span>
+                </li>
+                <li>
+                  <svg class="pricing-card__check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  <span data-i18n="services.pricing.s1.f3">CMS / Admin Panel integration</span>
+                </li>
+                <li>
+                  <svg class="pricing-card__check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  <span data-i18n="services.pricing.s1.f4">Responsive Layouts</span>
+                </li>
+              </ul>
+              <a href="#contact" class="btn btn--outline pricing-card__btn" data-i18n="hero.ctaPrimary">Discuss Project</a>
+            </div>
+
+            <!-- Card 2: Telegram Mini Apps -->
+            <div class="pricing-card pricing-card--featured">
+              <div class="pricing-card__badge" data-i18n="services.pricing.featured">Popular</div>
+              <div class="pricing-card__header">
+                <h4 class="pricing-card__title" data-i18n="services.pricing.s2.title">Telegram Mini Apps</h4>
+                <div class="pricing-card__price" data-i18n="services.pricing.s2.price">from $1,200</div>
+              </div>
+              <ul class="pricing-card__features">
+                <li>
+                  <svg class="pricing-card__check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  <span data-i18n="services.pricing.s2.f1">Launch directly inside Telegram</span>
+                </li>
+                <li>
+                  <svg class="pricing-card__check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  <span data-i18n="services.pricing.s2.f2">Seamless user authentication</span>
+                </li>
+                <li>
+                  <svg class="pricing-card__check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  <span data-i18n="services.pricing.s2.f3">Inline payments & Shop integration</span>
+                </li>
+                <li>
+                  <svg class="pricing-card__check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  <span data-i18n="services.pricing.s2.f4">WebBot interaction & push APIs</span>
+                </li>
+              </ul>
+              <a href="#contact" class="btn btn--primary pricing-card__btn" data-i18n="hero.ctaPrimary">Discuss Project</a>
+            </div>
+
+            <!-- Card 3: Mobile Apps -->
+            <div class="pricing-card">
+              <div class="pricing-card__header">
+                <h4 class="pricing-card__title" data-i18n="services.pricing.s3.title">Mobile Applications</h4>
+                <div class="pricing-card__price" data-i18n="services.pricing.s3.price">from $2,500</div>
+              </div>
+              <ul class="pricing-card__features">
+                <li>
+                  <svg class="pricing-card__check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  <span data-i18n="services.pricing.s3.f1">Cross-platform iOS & Android</span>
+                </li>
+                <li>
+                  <svg class="pricing-card__check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  <span data-i18n="services.pricing.s3.f2">App Store & Google Play publish</span>
+                </li>
+                <li>
+                  <svg class="pricing-card__check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  <span data-i18n="services.pricing.s3.f3">Offline-first local databases</span>
+                </li>
+                <li>
+                  <svg class="pricing-card__check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  <span data-i18n="services.pricing.s3.f4">Hardware integration (GPS, Camera)</span>
+                </li>
+              </ul>
+              <a href="#contact" class="btn btn--outline pricing-card__btn" data-i18n="hero.ctaPrimary">Discuss Project</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects Section -->
+      <section id="projects" class="projects">
+        <h2 class="section-title reveal" data-i18n="projects.title">Projects</h2>
+
+        <!-- Interactive Category Filters -->
+        <div class="projects__filters reveal reveal--scale" id="projects-filters">
+          <!-- Populated dynamically via JS -->
+        </div>
+
+        <!-- Projects Grid -->
+        <div class="projects__grid reveal-stagger" id="projects-grid">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section id="contact" class="contact">
+        <h2 class="section-title reveal" data-i18n="contact.title">Contact</h2>
+        <div class="contact__grid">
+          <!-- Left Column: Details -->
+          <div class="contact__info reveal reveal--left">
+            <div>
+              <h3 class="contact__info-title" data-i18n="contact.infoTitle">Get in touch</h3>
+              <p class="contact__info-text" data-i18n="contact.infoSub">
+                Have a project idea or need help scaling your digital workflows? Reach out through any channel or send a message using the form.
+              </p>
+            </div>
+
+            <div class="contact__details">
+              <!-- Email -->
+              <a href="mailto:hello@lumendev.tech" class="contact__detail-item">
+                <div class="contact__icon-box">
+                  <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                </div>
+                <div>
+                  <div class="contact__detail-label" data-i18n="contact.labels.email">Email</div>
+                  <div class="contact__detail-val">hello@lumendev.tech</div>
+                </div>
+              </a>
+
+              <!-- Telegram -->
+              <a href="https://t.me/lumendev" class="contact__detail-item" target="_blank">
+                <div class="contact__icon-box">
+                  <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                </div>
+                <div>
+                  <div class="contact__detail-label" data-i18n="contact.labels.telegram">Telegram</div>
+                  <div class="contact__detail-val">@lumendev</div>
+                </div>
+              </a>
+
+              <!-- GitHub -->
+              <a href="https://github.com/lumendev" class="contact__detail-item" target="_blank">
+                <div class="contact__icon-box">
+                  <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                </div>
+                <div>
+                  <div class="contact__detail-label" data-i18n="contact.labels.github">GitHub</div>
+                  <div class="contact__detail-val">github.com/lumendev</div>
+                </div>
+              </a>
+
+              <!-- Location -->
+              <div class="contact__detail-item">
+                <div class="contact__icon-box">
+                  <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                </div>
+                <div>
+                  <div class="contact__detail-label" data-i18n="contact.labels.location">Location</div>
+                  <div class="contact__detail-val">Remote / Worldwide</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Form -->
+          <form class="contact__form reveal reveal--right" id="contact-form" novalidate>
+            <!-- Name -->
+            <div class="contact__form-group">
+              <label for="form-name" class="contact__label" data-i18n="contact.form.labelName">Name</label>
+              <input type="text" id="form-name" class="contact__input" placeholder="Your name" data-placeholder-ru="Ваше имя" data-placeholder-en="Your name" required />
+            </div>
+
+            <!-- Email -->
+            <div class="contact__form-group">
+              <label for="form-email" class="contact__label" data-i18n="contact.form.labelEmail">Email</label>
+              <input type="email" id="form-email" class="contact__input" placeholder="Your email address" data-placeholder-ru="Ваш эл. адрес" data-placeholder-en="Your email address" required />
+            </div>
+
+            <!-- Message -->
+            <div class="contact__form-group">
+              <label for="form-message" class="contact__label" data-i18n="contact.form.labelMessage">Message</label>
+              <textarea id="form-message" class="contact__textarea" placeholder="Describe your project goals..." data-placeholder-ru="Опишите цели вашего проекта..." data-placeholder-en="Describe your project goals..." required></textarea>
+            </div>
+
+            <!-- Submit button -->
+            <button type="submit" class="btn btn--primary btn--pulse contact__submit-btn" data-i18n="contact.form.submit">Send Message</button>
+
+            <!-- Status notifications -->
+            <div class="contact__form-status" id="form-status"></div>
+          </form>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer__content">
+        <div class="footer__brand">
+          Lumen<span>Dev</span>
+        </div>
+        <div class="footer__copy" data-i18n="footer.copy">
+          &copy; 2026 LumenDev. All rights reserved. Premium digital engineering.
+        </div>
+      </div>
+    </footer>
+
+    <!-- Vanilla Javascript Logic Entry -->
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

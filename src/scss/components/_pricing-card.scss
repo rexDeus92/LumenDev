@@ -1,0 +1,190 @@
+@import '../variables';
+@import '../mixins';
+
+.services__pricing {
+  margin-top: 130px;
+  width: 100%;
+}
+
+.services__pricing-overline {
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.services__pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  align-items: stretch;
+  width: 100%;
+
+  @include respond-to(tablet) {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+}
+
+.pricing-card {
+  background: rgba(11, 11, 15, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 40px 30px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, rgba(0, 229, 255, 0.03) 0%, rgba(0, 0, 0, 0) 100%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  &:hover {
+    transform: translateY(-8px);
+    border-color: rgba(255, 255, 255, 0.25);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4), 0 0 20px rgba(255, 255, 255, 0.03);
+    
+    &::before {
+      opacity: 1;
+    }
+  }
+
+  &__badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: linear-gradient(90deg, $color-neon-blue, $color-neon-purple);
+    color: #ffffff;
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 6px 12px;
+    border-radius: 20px;
+    box-shadow: 0 0 10px rgba(0, 229, 255, 0.4);
+    z-index: 2;
+  }
+
+  &__header {
+    margin-bottom: 30px;
+    position: relative;
+    z-index: 1;
+  }
+
+  &__title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+
+  &__price {
+    font-family: $font-title;
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: $color-neon-blue;
+    text-shadow: 0 0 10px rgba(0, 229, 255, 0.2);
+  }
+
+  &__features {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 40px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    flex-grow: 1;
+    position: relative;
+    z-index: 1;
+
+    li {
+      font-size: 0.9rem;
+      color: $color-text-gray;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      line-height: 1.4;
+    }
+  }
+
+  &__check-icon {
+    width: 16px;
+    height: 16px;
+    color: $color-neon-blue;
+    stroke: $color-neon-blue;
+    stroke-width: 2.5;
+    flex-shrink: 0;
+    filter: drop-shadow(0 0 4px rgba(0, 229, 255, 0.4));
+  }
+
+  &__btn {
+    width: 100%;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    background: transparent;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+
+    &:hover {
+      color: $color-neon-blue;
+      border-color: $color-neon-blue;
+      background: rgba(0, 229, 255, 0.05);
+      box-shadow: 0 0 15px rgba(0, 229, 255, 0.3);
+      transform: translateY(-2px);
+    }
+  }
+
+  // Featured Highlight Variant
+  &--featured {
+    background: rgba(13, 13, 17, 0.25);
+    border: 1px solid $color-neon-blue;
+    box-shadow: 0 0 20px rgba(0, 229, 255, 0.25), 0 0 10px rgba(0, 229, 255, 0.15);
+
+    &::after {
+      display: none;
+    }
+
+    .pricing-card__price {
+      color: #ffffff;
+      text-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+      background: linear-gradient(90deg, #ffffff, #dcdcf0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    &:hover {
+      border-color: $color-neon-blue;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), 0 0 30px rgba(0, 229, 255, 0.5), 0 0 15px rgba(0, 229, 255, 0.3);
+    }
+
+    .pricing-card__btn {
+      background: $color-neon-blue;
+      color: $color-charcoal;
+      border: 1px solid $color-neon-blue;
+      box-shadow: 0 0 15px rgba(0, 229, 255, 0.5), 0 0 30px rgba(0, 229, 255, 0.25);
+
+      &:hover {
+        background: #33F0FF;
+        box-shadow: 0 0 25px rgba(0, 229, 255, 0.75), 0 0 45px rgba(0, 229, 255, 0.35);
+        border-color: #33F0FF;
+        transform: translateY(-2px);
+      }
+    }
+  }
+}

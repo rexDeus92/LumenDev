@@ -1,0 +1,87 @@
+@import '../variables';
+@import '../mixins';
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 28px;
+  font-family: $font-body;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: 6px;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  gap: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+
+  &--primary {
+    background: $color-neon-blue;
+    color: $color-charcoal;
+    border: 1px solid $color-neon-blue;
+    box-shadow: 0 0 12px rgba(0, 229, 255, 0.25);
+
+    &:hover {
+      background: #33F0FF; // Clean bright hover color
+      box-shadow: 0 0 20px rgba(0, 229, 255, 0.6);
+      transform: translateY(-2px);
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+  }
+
+  &--secondary {
+    background: transparent;
+    color: $color-neon-blue;
+    border: 1px solid $color-neon-blue;
+    box-shadow: 0 0 8px rgba(0, 229, 255, 0.1);
+
+    .btn__arrow {
+      display: inline-block;
+      transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    &:hover {
+      background: rgba(0, 229, 255, 0.05);
+      box-shadow: 0 0 15px rgba(0, 229, 255, 0.3);
+      transform: translateY(-2px);
+
+      .btn__arrow {
+        transform: translateX(5px);
+      }
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+  }
+
+  &--outline {
+    background: transparent;
+    color: $color-text-white;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+
+    &:hover {
+      color: $color-neon-blue;
+      border-color: $color-neon-blue;
+      box-shadow: $glow-shadow-subtle;
+      transform: translateY(-1px);
+    }
+  }
+
+  &--sm {
+    padding: 8px 18px;
+    font-size: 0.85rem;
+    border-radius: 6px;
+    transition: all 1s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+
+  // Pulsing Hover Button (used in Contact Form)
+  &--pulse {
+    &:hover {
+      animation: glow-pulse 1.8s infinite ease-in-out;
+    }
+  }
+}

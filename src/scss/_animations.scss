@@ -1,0 +1,244 @@
+// Infinite Marquee Scroll
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+// Bouncing Mouse Scroll Indicator
+@keyframes bounce-mouse {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(8px);
+  }
+}
+
+// Glowing Pulse
+@keyframes glow-pulse {
+  0% {
+    box-shadow: 0 0 5px rgba(0, 229, 255, 0.2), 0 0 0 0 rgba(0, 229, 255, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(0, 229, 255, 0.6), 0 0 0 8px rgba(0, 229, 255, 0);
+  }
+  100% {
+    box-shadow: 0 0 5px rgba(0, 229, 255, 0.2), 0 0 0 0 rgba(0, 229, 255, 0);
+  }
+}
+
+// Glitch Keyframes for Chromatic Aberration (:before)
+@keyframes glitch-before {
+  0% {
+    clip-path: inset(80% 0 0% 0);
+    transform: skew(-5deg) translate(-2px, -1px);
+  }
+  10% {
+    clip-path: inset(10% 0 70% 0);
+    transform: skew(2deg) translate(2px, 1px);
+  }
+  20% {
+    clip-path: inset(40% 0 40% 0);
+    transform: skew(0deg) translate(0px, 0px);
+  }
+  30% {
+    clip-path: inset(60% 0 10% 0);
+    transform: skew(-3deg) translate(-1px, 2px);
+  }
+  40% {
+    clip-path: inset(20% 0 50% 0);
+    transform: skew(5deg) translate(3px, -2px);
+  }
+  50% {
+    clip-path: inset(90% 0 5% 0);
+    transform: skew(0deg) translate(0px, 0px);
+  }
+  60% {
+    clip-path: inset(5% 0 85% 0);
+    transform: skew(2deg) translate(-2px, 1px);
+  }
+  70% {
+    clip-path: inset(30% 0 30% 0);
+    transform: skew(-2deg) translate(1px, -1px);
+  }
+  80% {
+    clip-path: inset(70% 0 15% 0);
+    transform: skew(4deg) translate(2px, 2px);
+  }
+  90% {
+    clip-path: inset(15% 0 75% 0);
+    transform: skew(0deg) translate(0px, 0px);
+  }
+  100% {
+    clip-path: inset(80% 0 5% 0);
+    transform: skew(-5deg) translate(-2px, -1px);
+  }
+}
+
+// Glitch Keyframes for Chromatic Aberration (:after)
+@keyframes glitch-after {
+  0% {
+    clip-path: inset(10% 0 80% 0);
+    transform: skew(3deg) translate(2px, 1px);
+  }
+  10% {
+    clip-path: inset(85% 0 5% 0);
+    transform: skew(-2deg) translate(-2px, -1px);
+  }
+  20% {
+    clip-path: inset(30% 0 50% 0);
+    transform: skew(0deg) translate(0px, 0px);
+  }
+  30% {
+    clip-path: inset(5% 0 85% 0);
+    transform: skew(4deg) translate(2px, -2px);
+  }
+  40% {
+    clip-path: inset(70% 0 10% 0);
+    transform: skew(-4deg) translate(-1px, 2px);
+  }
+  50% {
+    clip-path: inset(15% 0 75% 0);
+    transform: skew(0deg) translate(0px, 0px);
+  }
+  60% {
+    clip-path: inset(80% 0 5% 0);
+    transform: skew(-2deg) translate(2px, -1px);
+  }
+  70% {
+    clip-path: inset(45% 0 45% 0);
+    transform: skew(3deg) translate(-2px, 1px);
+  }
+  80% {
+    clip-path: inset(10% 0 85% 0);
+    transform: skew(-3deg) translate(1px, -2px);
+  }
+  90% {
+    clip-path: inset(60% 0 20% 0);
+    transform: skew(0deg) translate(0px, 0px);
+  }
+  100% {
+    clip-path: inset(10% 0 80% 0);
+    transform: skew(3deg) translate(2px, 1px);
+  }
+}
+
+// Container glow animation
+@keyframes container-glow {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(0, 229, 255, 0.4), inset 0 0 5px rgba(0, 229, 255, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(0, 229, 255, 0.8), inset 0 0 10px rgba(0, 229, 255, 0.4);
+  }
+}
+
+// Fade animations for filtering and loading
+.fade-in {
+  animation: fadeIn 0.4s ease forwards;
+}
+
+.fade-out {
+  animation: fadeOut 0.4s ease forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.95) translateY(10px);
+  }
+}
+
+// Slow text glow pulse for Hero section
+@keyframes glow-pulse-slow {
+  0%, 100% {
+    text-shadow: 0 0 8px rgba(0, 229, 255, 0.4), 0 0 15px rgba(0, 229, 255, 0.2);
+    opacity: 0.96;
+  }
+  50% {
+    text-shadow: 0 0 14px rgba(0, 229, 255, 0.65), 0 0 25px rgba(0, 229, 255, 0.35);
+    opacity: 1;
+  }
+}
+
+// Scroll Reveal Animations
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s cubic-bezier(0.215, 0.61, 0.355, 1), transform 0.8s cubic-bezier(0.215, 0.61, 0.355, 1);
+  will-change: opacity, transform;
+
+  &--active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  // Left to right slide
+  &--left {
+    transform: translateX(-40px);
+    
+    &.reveal--active {
+      transform: translateX(0);
+    }
+  }
+
+  // Right to left slide
+  &--right {
+    transform: translateX(40px);
+
+    &.reveal--active {
+      transform: translateX(0);
+    }
+  }
+
+  // Scale up
+  &--scale {
+    transform: scale(0.92);
+
+    &.reveal--active {
+      transform: scale(1);
+    }
+  }
+}
+
+// Staggered child reveals (e.g. for lists/cards)
+.reveal-stagger {
+  > * {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s cubic-bezier(0.215, 0.61, 0.355, 1), transform 0.6s cubic-bezier(0.215, 0.61, 0.355, 1);
+    will-change: opacity, transform;
+  }
+
+  &--active {
+    > * {
+      opacity: 1;
+      transform: translateY(0);
+      
+      @for $i from 1 through 20 {
+        &:nth-child(#{$i}) {
+          transition-delay: #{$i * 0.08}s;
+        }
+      }
+    }
+  }
+}

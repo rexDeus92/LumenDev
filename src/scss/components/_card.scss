@@ -1,0 +1,163 @@
+@import '../variables';
+@import '../mixins';
+
+.card {
+  background: $color-charcoal-card;
+  border: 1px solid rgba(0, 229, 255, 0.12);
+  border-radius: 12px;
+  padding: 30px;
+  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  
+  // Subtle radial gradient hover glow
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 10% 10%, rgba(0, 229, 255, 0.08) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  &:hover {
+    transform: translateY(-6px);
+    border-color: $color-border-glow;
+    box-shadow: 0 10px 25px -10px rgba(0, 229, 255, 0.15), 0 0 15px rgba(0, 229, 255, 0.25);
+    
+    &::before {
+      opacity: 1;
+    }
+  }
+
+  &__icon-wrapper {
+    width: 48px;
+    height: 48px;
+    background: rgba(0, 229, 255, 0.05);
+    border: 1px solid rgba(0, 229, 255, 0.15);
+    border-radius: 10px;
+    margin-bottom: 22px;
+    @include flex-center;
+    color: $color-neon-blue;
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 2;
+
+    svg {
+      width: 22px;
+      height: 22px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  }
+
+  &:hover &__icon-wrapper {
+    background: rgba(0, 229, 255, 0.12);
+    border-color: $color-neon-blue;
+    color: $color-neon-blue;
+    box-shadow: 0 0 12px rgba(0, 229, 255, 0.3);
+  }
+
+  &__price {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: $color-neon-blue;
+    background: rgba(0, 229, 255, 0.06);
+    border: 1px solid rgba(0, 229, 255, 0.18);
+    padding: 3px 10px;
+    border-radius: 20px;
+    display: inline-block;
+    align-self: flex-start;
+    margin-bottom: 14px;
+    letter-spacing: 0.02em;
+    @include text-glow($color-neon-blue);
+    position: relative;
+    z-index: 2;
+  }
+
+  &__title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: $color-text-white;
+    position: relative;
+    z-index: 2;
+  }
+
+  &__description {
+    font-size: 0.95rem;
+    color: $color-text-gray;
+    line-height: 1.6;
+    position: relative;
+    z-index: 2;
+    flex-grow: 1;
+  }
+
+  // Tags container (for projects)
+  &__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+    position: relative;
+    z-index: 2;
+  }
+
+  &__tag {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: $color-neon-blue;
+    background: rgba(0, 229, 255, 0.06);
+    border: 1px solid rgba(0, 229, 255, 0.15);
+    padding: 3px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.02em;
+  }
+
+  // Links overlay (for projects)
+  &__links {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 18px;
+    position: relative;
+    z-index: 2;
+  }
+
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: $color-text-gray;
+    transition: all 0.2s ease;
+
+    svg {
+      width: 16px;
+      height: 16px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    &:hover {
+      color: $color-neon-blue;
+      @include text-glow($color-neon-blue);
+    }
+  }
+}

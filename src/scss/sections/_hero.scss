@@ -1,0 +1,149 @@
+@import '../variables';
+@import '../mixins';
+
+.hero {
+  height: 100vh;
+  min-height: 600px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  padding-top: 80px;
+  z-index: 10;
+  max-width: 100% !important; // Hero spans full screen for background canvas
+
+  // HTML5 Canvas Background
+  &__canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  // Hero Content Container
+  &__content {
+    max-width: 800px;
+    padding: 0 20px;
+    z-index: 5;
+    position: relative;
+  }
+
+  &__title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 24px;
+    letter-spacing: -0.03em;
+    color: $color-text-white;
+
+    span {
+      font-weight: 700;
+    }
+
+    .glow-text {
+      animation: glow-pulse-slow 4s infinite ease-in-out;
+    }
+
+    @include respond-to(tablet) {
+      font-size: 2.8rem;
+    }
+
+    @include respond-to(mobile) {
+      font-size: 2.2rem;
+      line-height: 1.2;
+    }
+  }
+
+  &__subtext {
+    font-size: 1.1rem;
+    color: $color-text-gray;
+    margin-bottom: 40px;
+    line-height: 1.7;
+    max-width: 680px;
+    margin-left: auto;
+    margin-right: auto;
+
+    @include respond-to(mobile) {
+      font-size: 0.95rem;
+      margin-bottom: 30px;
+    }
+  }
+
+  &__buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+
+    @include respond-to(mobile) {
+      flex-direction: column;
+      gap: 15px;
+      padding: 0 20px;
+    }
+  }
+
+  // Bouncing Scroll Down Mouse
+  &__scroll-indicator {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  &__scroll-text {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: $color-text-muted;
+    transition: color 0.3s ease;
+  }
+
+  &__mouse {
+    width: 20px;
+    height: 32px;
+    border: 2px solid $color-text-muted;
+    border-radius: 20px;
+    position: relative;
+    transition: border-color 0.3s ease;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 4px;
+      height: 7px;
+      background-color: $color-neon-blue;
+      box-shadow: 0 0 5px $color-neon-blue;
+      border-radius: 2px;
+      animation: bounce-mouse 1.8s infinite ease-in-out;
+    }
+  }
+
+  // Hover states on indicators
+  &__scroll-indicator:hover {
+    .hero__scroll-text {
+      color: $color-neon-blue;
+      @include text-glow($color-neon-blue);
+    }
+
+    .hero__mouse {
+      border-color: $color-neon-blue;
+      box-shadow: $glow-shadow-subtle;
+    }
+  }
+}

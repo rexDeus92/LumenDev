@@ -1,0 +1,186 @@
+@import '../variables';
+@import '../mixins';
+
+.contact {
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 70px;
+    margin-top: 50px;
+    align-items: flex-start;
+
+    @include respond-to(tablet) {
+      gap: 40px;
+    }
+
+    @include respond-to(mobile) {
+      grid-template-columns: 1fr;
+      gap: 50px;
+    }
+  }
+
+  // Left Column: Info details
+  &__info {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  &__info-title {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: $color-text-white;
+    margin-bottom: 10px;
+  }
+
+  &__info-text {
+    color: $color-text-gray;
+    font-size: 1rem;
+    line-height: 1.7;
+    margin-bottom: 10px;
+  }
+
+  &__details {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  &__detail-item {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    color: $color-text-white;
+    transition: all 0.3s ease;
+    
+    &:hover {
+      .contact__icon-box {
+        color: $color-neon-blue;
+        border-color: $color-neon-blue;
+        box-shadow: $glow-shadow-subtle;
+        background: rgba(0, 229, 255, 0.1);
+      }
+      
+      .contact__detail-val {
+        color: $color-neon-blue;
+        @include text-glow($color-neon-blue);
+      }
+    }
+  }
+
+  &__icon-box {
+    width: 46px;
+    height: 46px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 8px;
+    @include flex-center;
+    color: $color-text-gray;
+    transition: all 0.3s ease;
+
+    svg {
+      width: 20px;
+      height: 20px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  }
+
+  &__detail-label {
+    font-size: 0.75rem;
+    color: $color-text-muted;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+
+  &__detail-val {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: $color-text-white;
+    transition: color 0.3s ease;
+  }
+
+  // Right Column: Form
+  &__form {
+    background: $color-charcoal-card;
+    border: 1px solid rgba(0, 229, 255, 0.1);
+    border-radius: 12px;
+    padding: 40px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+
+    @include respond-to(mobile) {
+      padding: 25px 20px;
+    }
+  }
+
+  &__form-group {
+    margin-bottom: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  &__label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: $color-text-gray;
+    letter-spacing: 0.05em;
+  }
+
+  &__input,
+  &__textarea {
+    width: 100%;
+    background: $color-charcoal;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 6px;
+    padding: 14px 18px;
+    color: $color-text-white;
+    font-family: $font-body;
+    font-size: 0.95rem;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+
+    &::placeholder {
+      color: rgba(255, 255, 255, 0.25);
+    }
+
+    &:focus {
+      outline: none;
+      border-color: $color-neon-blue;
+      box-shadow: $glow-shadow;
+    }
+  }
+
+  &__textarea {
+    height: 130px;
+    resize: none;
+  }
+
+  &__submit-btn {
+    width: 100%;
+  }
+
+  &__form-status {
+    margin-top: 20px;
+    font-size: 0.9rem;
+    text-align: center;
+    font-weight: 600;
+    display: none; // Controlled via JS
+    
+    &--success {
+      display: block;
+      color: #00FF88;
+      text-shadow: 0 0 8px rgba(0, 255, 136, 0.3);
+    }
+    
+    &--error {
+      display: block;
+      color: #FF3366;
+      text-shadow: 0 0 8px rgba(255, 51, 102, 0.3);
+    }
+  }
+}

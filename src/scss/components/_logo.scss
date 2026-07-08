@@ -1,0 +1,77 @@
+@import '../variables';
+@import '../mixins';
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.logo-glitch {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  background: rgba(0, 229, 255, 0.05);
+  border: 2px solid $color-neon-blue;
+  border-radius: 8px;
+  @include flex-center;
+  animation: container-glow 4s infinite ease-in-out;
+  overflow: hidden;
+  box-shadow: $glow-shadow-subtle;
+  transition: $transition-fast;
+
+  &:hover {
+    background: rgba(0, 229, 255, 0.15);
+    box-shadow: $glow-shadow;
+  }
+
+  &__letter {
+    font-size: 22px;
+    font-weight: 900;
+    font-family: $font-title;
+    color: $color-text-white;
+    position: relative;
+    display: inline-block;
+    line-height: 1;
+    transform: translateY(-1px); // Alignment tweak
+    
+    &::before,
+    &::after {
+      content: 'L';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      color: $color-text-white;
+    }
+
+    &::before {
+      left: 2px;
+      text-shadow: -1.5px 0 #FF0055;
+      animation: glitch-before 2.5s infinite linear alternate-reverse;
+    }
+
+    &::after {
+      left: -2px;
+      text-shadow: -1.5px 0 #00E5FF, 0 1px #00E5FF;
+      animation: glitch-after 2s infinite linear alternate-reverse;
+    }
+  }
+}
+
+.logo-text {
+  font-family: $font-title;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: $color-text-white;
+  transition: $transition-fast;
+  
+  &:hover {
+    color: $color-neon-blue;
+    @include text-glow($color-neon-blue);
+  }
+}
