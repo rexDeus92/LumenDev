@@ -4,6 +4,10 @@
 .services__pricing {
   margin-top: 130px;
   width: 100%;
+
+  @media (max-width: #{$breakpoint-tablet - 1px}) {
+    margin-top: 80px;
+  }
 }
 
 .services__pricing-overline {
@@ -18,9 +22,10 @@
   align-items: stretch;
   width: 100%;
 
-  @include respond-to(tablet) {
+  // Single column below desktop (covers tablet + mobile)
+  @media (max-width: #{$breakpoint-desktop - 1px}) {
     grid-template-columns: 1fr;
-    gap: 40px;
+    gap: 30px;
     max-width: 500px;
     margin: 0 auto;
   }
@@ -38,6 +43,10 @@
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   overflow: hidden;
+
+  @media (max-width: #{$breakpoint-mobile - 1px}) {
+    padding: 30px 22px;
+  }
 
   &::before {
     content: '';
@@ -63,34 +72,55 @@
     }
   }
 
-  &__badge {
-    position: absolute;
-    top: 15px;
-    right: 15px;
-    background: linear-gradient(90deg, $color-neon-blue, $color-neon-purple);
-    color: #ffffff;
-    font-size: 0.65rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    padding: 6px 12px;
-    border-radius: 20px;
-    box-shadow: 0 0 10px rgba(0, 229, 255, 0.4);
-    z-index: 2;
-  }
-
   &__header {
     margin-bottom: 30px;
     position: relative;
     z-index: 1;
   }
 
+  &__title-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 12px;
+  }
+
+  &__icon-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: rgba(0, 229, 255, 0.05);
+    border: 1px solid rgba(0, 229, 255, 0.15);
+    border-radius: 10px;
+    color: $color-neon-blue;
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+
+    svg {
+      width: 20px;
+      height: 20px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  }
+
   &__title {
     font-size: 1.25rem;
     font-weight: 700;
     color: #ffffff;
-    margin-bottom: 12px;
+    margin: 0;
     letter-spacing: -0.01em;
+  }
+
+  &:hover &__icon-box {
+    background: rgba(0, 229, 255, 0.12);
+    border-color: $color-neon-blue;
+    box-shadow: 0 0 12px rgba(0, 229, 255, 0.3);
   }
 
   &__price {
