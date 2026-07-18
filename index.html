@@ -153,42 +153,20 @@
             </div>
           </div>
 
-          <!-- Right Column: Vertical Auto-scrolling Stats Slider -->
+          <!-- Right Column: Stats Bento Grid -->
           <div class="about__right reveal reveal--right">
-            <div class="about__stats-slider" id="about-stats-slider">
-              <div class="about__stats-track" id="about-stats-track">
-                <div class="about__stat-card">
-                  <span class="about__stat-number" data-i18n="about.stats.valExp">3+</span>
-                  <span class="about__stat-label" data-i18n="about.stats.statExp">Years of Experience</span>
-                </div>
-                <div class="about__stat-card">
-                  <span class="about__stat-number" data-i18n="about.stats.valProj">20+</span>
-                  <span class="about__stat-label" data-i18n="about.stats.statProj">Projects Completed</span>
-                </div>
-                <div class="about__stat-card">
-                  <span class="about__stat-number" data-i18n="about.stats.valSat">100%</span>
-                  <span class="about__stat-label" data-i18n="about.stats.statSat">Satisfied Clients</span>
-                </div>
-                <div class="about__stat-card">
-                  <span class="about__stat-number" data-i18n="about.stats.valCode">100k+</span>
-                  <span class="about__stat-label" data-i18n="about.stats.statCode">Lines of Code</span>
-                </div>
-                <div class="about__stat-card">
-                  <span class="about__stat-number" data-i18n="about.stats.valTech">10+</span>
-                  <span class="about__stat-label" data-i18n="about.stats.statTech">Tech Stack Tools</span>
-                </div>
-                <div class="about__stat-card">
-                  <span class="about__stat-number" data-i18n="about.stats.valSpeed">2x</span>
-                  <span class="about__stat-label" data-i18n="about.stats.statSpeed">Loading Speedup</span>
-                </div>
-                <div class="about__stat-card">
-                  <span class="about__stat-number" data-i18n="about.stats.valUptime">99.9%</span>
-                  <span class="about__stat-label" data-i18n="about.stats.statUptime">Services Uptime</span>
-                </div>
-                <div class="about__stat-card">
-                  <span class="about__stat-number" data-i18n="about.stats.valResponse">&lt; 1h</span>
-                  <span class="about__stat-label" data-i18n="about.stats.statResponse">Response Time</span>
-                </div>
+            <div class="about__stats-bento" id="about-stats">
+              <div class="about__stat-card">
+                <span class="about__stat-number" data-i18n="about.stats.valResponse">&lt; 1h</span>
+                <span class="about__stat-label" data-i18n="about.stats.statResponse">Response Time</span>
+              </div>
+              <div class="about__stat-card">
+                <span class="about__stat-number" data-i18n="about.stats.valProj">20+</span>
+                <span class="about__stat-label" data-i18n="about.stats.statProj">Projects Completed</span>
+              </div>
+              <div class="about__stat-card">
+                <span class="about__stat-number" data-i18n="about.stats.valExp">3+</span>
+                <span class="about__stat-label" data-i18n="about.stats.statExp">Years of Experience</span>
               </div>
             </div>
           </div>
@@ -300,7 +278,12 @@
             <!-- Card 1: Websites -->
             <div class="pricing-card">
               <div class="pricing-card__header">
-                <h4 class="pricing-card__title" data-i18n="services.pricing.s1.title">Websites</h4>
+                <div class="pricing-card__title-row">
+                  <div class="pricing-card__icon-box" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                  </div>
+                  <h4 class="pricing-card__title" data-i18n="services.pricing.s1.title">Websites</h4>
+                </div>
                 <div class="pricing-card__price" data-i18n="services.pricing.s1.price">from $900</div>
               </div>
               <ul class="pricing-card__features">
@@ -334,9 +317,13 @@
 
             <!-- Card 2: Telegram Mini Apps -->
             <div class="pricing-card pricing-card--featured">
-              <div class="pricing-card__badge" data-i18n="services.pricing.featured">Popular</div>
               <div class="pricing-card__header">
-                <h4 class="pricing-card__title" data-i18n="services.pricing.s2.title">Telegram Mini Apps</h4>
+                <div class="pricing-card__title-row">
+                  <div class="pricing-card__icon-box" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                  </div>
+                  <h4 class="pricing-card__title" data-i18n="services.pricing.s2.title">Telegram Mini Apps</h4>
+                </div>
                 <div class="pricing-card__price" data-i18n="services.pricing.s2.price">from $1,200</div>
               </div>
               <ul class="pricing-card__features">
@@ -371,7 +358,12 @@
             <!-- Card 3: Mobile Apps -->
             <div class="pricing-card">
               <div class="pricing-card__header">
-                <h4 class="pricing-card__title" data-i18n="services.pricing.s3.title">Mobile Applications</h4>
+                <div class="pricing-card__title-row">
+                  <div class="pricing-card__icon-box" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+                  </div>
+                  <h4 class="pricing-card__title" data-i18n="services.pricing.s3.title">Mobile Applications</h4>
+                </div>
                 <div class="pricing-card__price" data-i18n="services.pricing.s3.price">from $2,500</div>
               </div>
               <ul class="pricing-card__features">

@@ -26,22 +26,12 @@ const translations = {
       desc2: "Every project is crafted from scratch with business conversion in mind, ensuring your site is not just a digital brochure, but an automated lead generation machine.",
       cta: "Contact Us",
       stats: {
-        valExp: "3+",
-        statExp: "Years of Experience",
+        valResponse: "&lt; 1h",
+        statResponse: "Response Time",
         valProj: "20+",
         statProj: "Projects Completed",
-        valSat: "100%",
-        statSat: "Satisfied Clients",
-        valCode: "100k+",
-        statCode: "Lines of Code",
-        valTech: "10+",
-        statTech: "Tech Stack Tools",
-        valSpeed: "2x",
-        statSpeed: "Loading Speedup",
-        valUptime: "99.9%",
-        statUptime: "Services Uptime",
-        valResponse: "&lt; 1h",
-        statResponse: "Response Time"
+        valExp: "3+",
+        statExp: "Years of Experience"
       }
     },
     services: {
@@ -172,22 +162,12 @@ const translations = {
       desc2: "Каждый проект создается с нуля с фокусом на конверсию бизнеса, гарантируя, что ваш сайт будет не просто цифровой визиткой, а автоматизированной машиной для генерации лидов.",
       cta: "Напишите нам",
       stats: {
-        valExp: "3+",
-        statExp: "Года опыта",
+        valResponse: "&lt; 1ч",
+        statResponse: "Время ответа",
         valProj: "20+",
         statProj: "Проектов",
-        valSat: "100%",
-        statSat: "Довольных клиентов",
-        valCode: "100к+",
-        statCode: "Строк кода",
-        valTech: "10+",
-        statTech: "Технологий в стеке",
-        valSpeed: "2x",
-        statSpeed: "Ускорение загрузки",
-        valUptime: "99.9%",
-        statUptime: "Uptime сервисов",
-        valResponse: "&lt; 1ч",
-        statResponse: "Время ответа"
+        valExp: "3+",
+        statExp: "Года опыта"
       }
     },
     services: {
@@ -386,10 +366,6 @@ function renderPortfolio(lang = 'en') {
               ${project.tags.map(tag => `<span class="card__tag">${tag}</span>`).join('')}
             </div>
             <div class="card__links">
-              <a href="${project.codeLink}" class="card__link" target="_blank" data-i18n="projects.code">
-                <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                ${getValueByPath(translations[lang], 'projects.code')}
-              </a>
               <a href="${project.demoLink}" class="card__link" target="_blank" data-i18n="projects.demo">
                 <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
                 ${getValueByPath(translations[lang], 'projects.demo')}
