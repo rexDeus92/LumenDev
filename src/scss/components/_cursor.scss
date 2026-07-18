@@ -1,0 +1,91 @@
+@import '../variables';
+
+.custom-cursor {
+  &__dot,
+  &__ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 100000;
+    opacity: 0;
+    will-change: transform, opacity;
+    transition: opacity 0.2s ease;
+  }
+
+  &__dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: rgba(180, 180, 190, 0.95);
+    box-shadow: none;
+  }
+
+  &__ring {
+    width: 36px;
+    height: 36px;
+    border: 1.5px solid rgba(160, 160, 176, 0.75);
+    border-radius: 50%;
+  }
+}
+
+body.custom-cursor-active.custom-cursor--absorb {
+  .btn,
+  .header__cta,
+  .lang-switcher__btn,
+  .projects__filter-btn {
+    position: relative;
+    overflow: hidden;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        circle at var(--cursor-absorb-x, 50%) var(--cursor-absorb-y, 50%),
+        rgba(255, 255, 255, 0.18) 0%,
+        rgba(255, 255, 255, 0.06) 35%,
+        transparent 65%
+      );
+      opacity: 1;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+  }
+}
+
+body.custom-cursor-active {
+  cursor: none;
+
+  a,
+  button,
+  input,
+  textarea,
+  select,
+  label,
+  [role='button'] {
+    cursor: none;
+  }
+}
+
+@media (pointer: coarse), (hover: none) {
+  .custom-cursor__dot,
+  .custom-cursor__ring {
+    display: none;
+  }
+
+  body.custom-cursor-active {
+    cursor: auto;
+
+    a,
+    button,
+    input,
+    textarea,
+    select,
+    label,
+    [role='button'] {
+      cursor: auto;
+    }
+  }
+}

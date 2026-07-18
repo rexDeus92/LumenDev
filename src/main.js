@@ -1067,3 +1067,153 @@ function initPageAnimations() {
 
 // Initialize Page Animations
 initPageAnimations();
+
+// ==========================================
+// 12. Custom Dot + Ring Cursor
+// ==========================================
+function initCustomCursor() {
+  if (window.matchMedia('(pointer: coarse)').matches) return;
+
+  const dot = document.createElement('div');
+  dot.className = 'custom-cursor__dot';
+  dot.setAttribute('aria-hidden', 'true');
+
+  const ring = document.createElement('div');
+  ring.className = 'custom-cursor__ring';
+  ring.setAttribute('aria-hidden', 'true');
+
+  document.body.appendChild(dot);
+  document.body.appendChild(ring);
+  document.body.classList.add('custom-cursor-active');
+
+  const buttonSelector = '.btn, .header__cta, .lang-switcher__btn, .projects__filter-btn';
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let mouseX = window.innerWidth / 2;
+  let mouseY = window.innerHeight / 2;
+  let dotX = mouseX;
+  let dotY = mouseY;
+  let ringX = mouseX;
+  let ringY = mouseY;
+  let dotScale = 1;
+  let ringScale = 1;
+  let cursorOpacity = 0;
+  let visible = false;
+  let absorbActive = false;
+  let hoveredButton = null;
+
+  const setVisible = (isVisible) => {
+    visible = isVisible;
+  };
+
+  const getAbsorbTarget = () => {
+    if (!hoveredButton) return { x: mouseX, y: mouseY };
+
+    const rect = hoveredButton.getBoundingClientRect();
+    return {
+      x: rect.left + rect.width / 2,
+      y: rect.top + rect.height / 2
+    };
+  };
+
+  const updateButtonGlow = () => {
+    if (!hoveredButton) return;
+
+    const rect = hoveredButton.getBoundingClientRect();
+    const x = ((mouseX - rect.left) / rect.width) * 100;
+    const y = ((mouseY - rect.top) / rect.height) * 100;
+
+    hoveredButton.style.setProperty('--cursor-absorb-x', `${x}%`);
+    hoveredButton.style.setProperty('--cursor-absorb-y', `${y}%`);
+  };
+
+  const buildTransform = (x, y, scale) =>
+    `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%) scale(${scale})`;
+
+  document.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+
+    if (!visible) {
+      dotX = mouseX;
+      dotY = mouseY;
+      ringX = mouseX;
+      ringY = mouseY;
+      setVisible(true);
+    }
+
+    if (absorbActive) updateButtonGlow();
+  });
+
+  document.addEventListener('mouseleave', () => setVisible(false));
+  document.addEventListener('mouseenter', () => {
+    if (mouseX || mouseY) setVisible(true);
+  });
+
+  document.addEventListener('mouseover', (e) => {
+    const btn = e.target.closest(buttonSelector);
+    if (!btn || hoveredButton === btn) return;
+
+    if (hoveredButton) {
+      hoveredButton.style.removeProperty('--cursor-absorb-x');
+      hoveredButton.style.removeProperty('--cursor-absorb-y');
+    }
+
+    hoveredButton = btn;
+    absorbActive = true;
+    document.body.classList.add('custom-cursor--absorb');
+    updateButtonGlow();
+  });
+
+  document.addEventListener('mouseout', (e) => {
+    if (!hoveredButton || !hoveredButton.contains(e.target)) return;
+
+    const related = e.relatedTarget;
+    if (related && hoveredButton.contains(related)) return;
+
+    hoveredButton.style.removeProperty('--cursor-absorb-x');
+    hoveredButton.style.removeProperty('--cursor-absorb-y');
+    hoveredButton = null;
+    absorbActive = false;
+    document.body.classList.remove('custom-cursor--absorb');
+  });
+
+  const ringEase = reducedMotion ? 1 : 0.15;
+
+  function animateCursor() {
+    const target = absorbActive ? getAbsorbTarget() : { x: mouseX, y: mouseY };
+    const targetDotScale = absorbActive ? 0 : 1;
+    const targetRingScale = absorbActive ? 0 : 1;
+    const targetOpacity = visible ? (absorbActive ? 0 : 1) : 0;
+
+    const pullEase = absorbActive ? 0.24 : ringEase;
+    const dotEase = absorbActive ? 0.28 : 1;
+
+    if (absorbActive) {
+      dotX += (target.x - dotX) * dotEase;
+      dotY += (target.y - dotY) * dotEase;
+    } else {
+      dotX = mouseX;
+      dotY = mouseY;
+    }
+
+    ringX += (target.x - ringX) * pullEase;
+    ringY += (target.y - ringY) * pullEase;
+
+    const scaleEase = absorbActive ? 0.18 : 0.14;
+    dotScale += (targetDotScale - dotScale) * scaleEase;
+    ringScale += (targetRingScale - ringScale) * (scaleEase + 0.04);
+    cursorOpacity += (targetOpacity - cursorOpacity) * 0.16;
+
+    dot.style.transform = buildTransform(dotX, dotY, dotScale);
+    ring.style.transform = buildTransform(ringX, ringY, ringScale);
+    dot.style.opacity = cursorOpacity;
+    ring.style.opacity = cursorOpacity * 0.9;
+
+    requestAnimationFrame(animateCursor);
+  }
+
+  animateCursor();
+}
+
+initCustomCursor();
